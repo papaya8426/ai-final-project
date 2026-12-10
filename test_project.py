@@ -59,3 +59,18 @@ def test_정제_최댓값을_포함한다():
     assert len(남김) == 1
     assert 남김[0][2] == 500000
     assert 버림["범위 밖"] == 0
+def test_분류별_찾기(capsys, monkeypatch):
+    남김 = [
+        ("2026-01-01", "쇼핑", 1000),
+        ("2026-01-02", "구독", 2000),
+        ("2026-01-03", "쇼핑", 3000),
+    ]
+
+    monkeypatch.setattr("builtins.input", lambda _: "쇼핑")
+    main.분류별_찾기(남김)
+
+    출력 = capsys.readouterr().out
+    assert "쇼핑 소비 내역" in 출력
+    assert "1,000원" in 출력
+    assert "3,000원" in 출력
+    assert "2,000원" not in 출력    
